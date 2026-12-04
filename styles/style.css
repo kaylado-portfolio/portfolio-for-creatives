@@ -115,10 +115,10 @@
   --color-highlight: lemonchiffon;
   --color-fallback: #eaebe9; /* Fallback color for glitch effect on 404 page */
   /* Backgrounds */
-  --color-bg: #f5faff;
-  --color-bg-about: #eaebe9;
-  --color-bg-footer: #eaebe9;
-  --color-bg-holding-page: #eaebe9;
+  --color-bg: #f8f8fa;
+  --color-bg-about: #f8f8fa;
+  --color-bg-footer: #f8f8fa;
+  --color-bg-holding-page: #f8f8fa;
   /* Headings */
   --h1-color: #262626;
   --h2-color: #262626;
@@ -546,7 +546,7 @@ h2 {
 /* ------------------------------------------------------------------ */
 
 p {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   line-height: 1.3;
   font-weight: 400;
 }
@@ -2280,9 +2280,11 @@ a.nav-link-primary-active {
   text-indent: -0.5rem; /* Pulls text back toward bullet */
 }
 .footer-background {
-  background-color: #d9f6ae;
   background-size: cover;
   background-repeat: no-repeat;
+}
+.footer-divider {
+  border-top: 1.5px solid var(--color-text-project-category);
 }
 .hero-footer {
   text-align: left;
@@ -2767,6 +2769,525 @@ to keep your styles reusable and consistent.
 .play {
   padding: var(--padding-small);
 }
+.play-section {
+}
+
+/* =========================================
+   PLAY SECTION
+   ========================================= */
+
+/* Masonry grid: images keep their own proportions */
+.play-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 4 220px;
+  column-gap: 1rem;
+}
+
+.play-item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+.play-media {
+  position: relative;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  background: #e8e8e8;
+}
+
+.play-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.play-wrapper-full-width {
+  padding: var(--padding-small);
+}
+
+/* Motion pieces */
+.play-grid .play-media video {
+  position: static;
+  inset: auto;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  opacity: 1;
+  transition: none;
+  pointer-events: none;
+}
+
+/* Optional video badge */
+.play-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 2px 6px;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Project captions */
+.play-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.play-caption h2 {
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.2;
+  font-family: var(--font-family-project-accent);
+}
+
+.play-num {
+  color: #808080;
+}
+
+.play-year {
+  flex-shrink: 0;
+  font-size: 1em;
+  line-height: 1.2;
+  color: #808080;
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* Play page intro */
+.play-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  text-align: left;
+  padding: 0 0 var(--padding-small);
+}
+
+.play-hero-title {
+  margin: 0;
+  font-size: clamp(4rem, 14vw, 11rem);
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+
+.play-hero-count {
+  margin-left: 0.15em;
+  font-size: 0.5em;
+  font-weight: 300;
+  letter-spacing: 0;
+  color: #808080;
+  vertical-align: top;
+}
+
+.play-hero-text {
+  font-weight: 400;
+}
+
+/* =========================================
+   PROJECT MODAL
+   Mobile: media above information.
+   Desktop: media left, information right.
+   ========================================= */
+
+html.play-modal-open {
+  overflow: hidden;
+}
+
+.play-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-tiny);
+}
+
+.play-modal[hidden] {
+  display: none;
+}
+
+.play-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.6);
+}
+
+.play-modal-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1240px;
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--color-bg);
+  border: 1px solid #1f1d1b;
+  border-radius: 0;
+  animation: about-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.play-modal-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-small);
+  align-content: start;
+  padding: var(--padding-small);
+}
+
+.play-modal-media img,
+.play-modal-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.play-modal-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-small);
+  padding: var(--padding-small);
+}
+
+.play-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.play-close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1.5px solid var(--color-text-project-category);
+  border-radius: 100px;
+  background: var(--color-bg);
+  color: var(--color-text-project-category);
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.play-close:hover {
+  background: #ebebeb;
+}
+
+.play-modal-num {
+  margin: 0;
+}
+
+.play-modal-title {
+  font-size: 2rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.play-modal-body p {
+  line-height: 1.5;
+}
+
+.play-modal-body .project-info-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--color-text-project-category);
+}
+
+.play-modal-body .project-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1.5px solid var(--color-text-project-category);
+}
+
+.play-modal-body .project-item span:first-child {
+  color: var(--color-text-project-category);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.play-modal-media > :first-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: auto;
+  max-width: 100%;
+}
+
+.play-modal-media > .play-wide {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.play-modal-media > .play-modal-vimeo {
+  grid-column: 1 / -1;
+  position: relative;
+  width: 100%;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+}
+
+.play-media--vimeo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.play-media--vimeo iframe,
+.play-modal-vimeo iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+.play-description {
+  padding-bottom: 1rem;
+}
+/* Desktop modal layout */
+@media (min-width: 992px) {
+  .play-modal {
+    padding: var(--padding-medium);
+  }
+
+  .play-modal-dialog {
+    flex-direction: row;
+    height: min(820px, 100%);
+    overflow: hidden;
+  }
+
+  .play-modal-media {
+    flex: 1 1 62%;
+    min-width: 0;
+    overflow-y: auto;
+    padding: var(--padding-medium);
+  }
+
+  .play-modal-info {
+    flex: 0 0 38%;
+    max-width: 440px;
+    overflow-y: auto;
+    border-top: 0;
+    padding: var(--padding-medium);
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .play-modal-dialog {
+    animation: none;
+  }
+}
+
+/* =========================================
+   PLAY MODAL: SCROLLING + NAVIGATION
+   ========================================= */
+
+/* Prevent the background page from scrolling */
+html.play-modal-open {
+  overflow: hidden;
+}
+
+/* Make sure hidden modal content stays hidden */
+.play-modal[hidden] {
+  display: none !important;
+}
+
+/* Main modal layout */
+.play-modal-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1240px;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+/* -----------------------------------------
+   PROJECT IMAGE GALLERY
+   ----------------------------------------- */
+
+.play-modal-media {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--gap-small);
+
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+
+  padding: var(--padding-small);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Images and videos */
+.play-modal-media img,
+.play-modal-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* First project image/video spans the full width */
+.play-modal-media > :first-child {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+/* Optional full-width media */
+.play-modal-media > .play-wide {
+  grid-column: 1 / -1;
+}
+
+/* Vimeo videos */
+.play-modal-vimeo {
+  position: relative;
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.play-modal-vimeo iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* -----------------------------------------
+   PROJECT INFORMATION
+   ----------------------------------------- */
+
+.play-modal-info {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 38%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: var(--padding-medium);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* -----------------------------------------
+   PREVIOUS / NEXT NAVIGATION
+   ----------------------------------------- */
+
+.play-modal-nav {
+  margin-top: auto;
+  padding-top: var(--padding-medium);
+}
+
+.play-modal-progress {
+  margin-bottom: var(--padding-small);
+  color: #808080;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.play-modal-nav-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.project-nav__link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.project-nav__link:hover {
+  opacity: 0.5;
+}
+
+.project-nav__link:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.nav-arrow {
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 400;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* =========================================
+   DESKTOP LAYOUT
+   ========================================= */
+
+@media (min-width: 992px) {
+  .play-modal-dialog {
+    flex-direction: row;
+    height: min(820px, 100%);
+    overflow: hidden;
+  }
+
+  .play-modal-media {
+    flex: 1 1 62%;
+    min-width: 0;
+    height: 100%;
+    padding: var(--padding-medium);
+  }
+
+  .play-modal-info {
+    flex: 0 0 38%;
+    max-width: 440px;
+    height: 100%;
+    border-left: 1px solid #808080;
+  }
+}
+
+/* =========================================
+   MOBILE LAYOUT
+   ========================================= */
+
+@media (max-width: 991px) {
+  .play-modal {
+    padding: var(--padding-tiny);
+  }
+
+  .play-modal-dialog {
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .play-modal-media {
+    flex: none;
+    overflow: visible;
+  }
+
+  .play-modal-info {
+    flex: none;
+    overflow: visible;
+    border-top: 1px solid #808080;
+  }
+}
 
 /*
 
@@ -3167,6 +3688,9 @@ to keep your styles reusable and consistent.
 
   .project-wrapper-full-width {
     padding: var(--padding-medium);
+  }
+  .play-wrapper-full-width {
+    padding: var(--padding-small);
   }
   /* Project image styling */
   .project-image {
