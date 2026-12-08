@@ -38,8 +38,8 @@
 /* DM Mono (clean and modern for body text) */
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap");
 
-/* Inter Font (great for readability and minimal design) */
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+/* Onest Font (great for readability and minimal design) */
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap");
 
 /*
 
@@ -103,8 +103,8 @@
 :root {
   /* Typography */
   --font-family-body: "Manrope", sans-serif;
-  --font-family-heading: "Dm Sans", sans-serif;
-  --font-family-project-title: "Dm Sans", sans-serif;
+  --font-family-heading: "Google Sans", sans-serif;
+  --font-family-project-title: "Google Sans", sans-serif;
   --font-family-project-accent: "Manrope", sans-serif;
   /* Core Colours */
   --color-text-primary: #262626;
@@ -596,7 +596,7 @@ sup {
 
 /* Project description text — pairs with the project title */
 .project-description {
-  font-size: 1.225rem;
+  font-size: 1.3rem;
   line-height: 1.2;
   color: var(--color-text-project-description);
   margin-bottom: 1rem;
@@ -699,8 +699,8 @@ a:active {
 
 a.nav-link-primary {
   color: var(--color-nav-link);
-  font-weight: 400;
-  font-family: var(--font-family-heading);
+  font-weight: 500;
+  font-family: var(--font-family-project-accent);
 }
 a.nav-link-primary:hover {
   color: var(--color-nav-link-hover);
@@ -719,7 +719,8 @@ a.nav-link-primary-active {
   text-decoration: underline;
   text-underline-offset: 0.3rem;
   transition: transform 0.2s ease;
-  font-family: var(--font-family-heading);
+  font-weight: 500;
+  font-family: var(--font-family-project-accent);
 }
 /* -------------------------------------------------------------------------- */
 /* 🧭 Previous & Next Project Navigation Arrows                               */
@@ -886,8 +887,8 @@ a.nav-link-primary-active {
 
 .hero-headline-wrapper {
   width: 100%;
+  min-height: 100%;
   box-sizing: border-box;
-
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -3470,12 +3471,6 @@ html.play-modal-open {
     fill: rgb(75, 255, 186);
   }
 
-  .hero-headline-wrapper {
-    padding-top: 10rem;
-    padding-bottom: 5rem;
-    padding-left: var(--padding-ultra);
-    padding-right: var(--padding-ultra);
-  }
   .hero-background {
     height: 70vh;
     background-repeat: no-repeat;

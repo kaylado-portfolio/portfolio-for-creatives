@@ -78,11 +78,11 @@
         <div class="project-description col-4">
           <h3 class="all-caps project-list-title">Scope</h3>
           <ul class="project-info-list">
-            <li class="project-item">Print series</li>
+            <li class="project-item">Adoption Cat Care Kit</li>
           </ul>
           <h3 class="all-caps project-list-title">Role</h3>
           <ul class="project-info-list">
-            <li class="project-item">Publication Print / Illustration /</li>
+            <li class="project-item">Print / Illustration / Visual Identity</li>
           </ul>
           <h3 class="all-caps project-list-title">Tools</h3>
           <ul class="project-info-list">
@@ -98,8 +98,7 @@
             </li>
             <li class="project-item">
               The Purrfect Start is a care tool that helps families feel prepared and prevent problems along the
-              journey. Pet parents are provided with a preparation booklet, care kit, and ongoing care booklet provided
-              for free through partnership with the SPCA.
+              journey.
             </li>
           </ul>
         </div>
@@ -111,8 +110,23 @@
             width="1920"
             height="1080"
             loading="lazy"
-            alt="Describe your project"
+            alt="The purrfect start visual moodboard"
           />
+        </div>
+        <div class="project-description-container">
+          <div class="project-description col-4"></div>
+
+          <div class="project-description col-4">
+            <h2 class="spacing-minimal project-heading">Adopting a cat can feel good when you feel ready</h2>
+          </div>
+          <div class="project-description col-4">
+            <ul class="project-info-list">
+              <li class="project-item">
+                Pet parents are provided with a preparation booklet, care kit, and ongoing care booklet provided for
+                free through partnership with the SPCA.
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div class="project-multi-image project-page-grid-item" style="transition-delay: 10ms">
@@ -122,7 +136,7 @@
               width="1920"
               height="1080"
               loading="lazy"
-              alt="Describe your project"
+              alt="The purrfect start cat care guide mocked up brochure opened"
             />
           </div>
           <div>
@@ -131,7 +145,7 @@
               width="1920"
               height="1080"
               loading="lazy"
-              alt="Describe your project"
+              alt="The purrfect start cat care guide mocked up brochure closed"
             />
           </div>
         </div>
@@ -141,7 +155,7 @@
             width="1920"
             height="1080"
             loading="lazy"
-            alt="Describe your project"
+            alt="The purrfect start adoption cat care guide full spread flats"
           />
         </figure>
         <div class="project-multi-image project-page-grid-item" style="transition-delay: 10ms">
@@ -151,7 +165,7 @@
               width="1920"
               height="1080"
               loading="lazy"
-              alt="Describe your project"
+              alt="The purrfect start adoption cat care guide mocked up front covers"
             />
           </div>
           <div>
@@ -160,7 +174,7 @@
               width="1920"
               height="1080"
               loading="lazy"
-              alt="Describe your project"
+              alt="The purrfect start adoption cat care guide full spread flats gif"
             />
           </div>
         </div>
@@ -170,7 +184,7 @@
             width="1920"
             height="1080"
             loading="lazy"
-            alt="Describe your project"
+            alt="The purrfect start adoption cat care guide mocked up packaging box"
           />
         </figure>
         <figure class="project-image project-page-grid-item" style="transition-delay: 100ms">
@@ -179,7 +193,7 @@
             width="1920"
             height="1080"
             loading="lazy"
-            alt="Describe your project"
+            alt="The purrfect start illustrated tshirt and pet bandana merchandise"
           />
         </figure>
       </section>
@@ -411,55 +425,71 @@
 
       const starSymbols = ["✦", "✧", "✴"];
 
+      // Alternating star colours
+      const starColors = ["#D9F6AE", "#93F0DB", "#F7B4E3"];
+
       let lastX = null;
       let lastY = null;
+      let starColorIndex = 0;
 
-      footer.addEventListener("pointermove", (e) => {
-        // Only activate for mouse or pen
-        if (e.pointerType === "touch") return;
+      if (footer) {
+        footer.addEventListener("pointermove", (e) => {
+          // Only activate for mouse or pen
+          if (e.pointerType === "touch") return;
 
-        // Calculate cursor movement distance
-        if (lastX !== null && lastY !== null) {
-          const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+          // Calculate cursor movement distance
+          if (lastX !== null && lastY !== null) {
+            const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
 
-          // Only create a star after moving 35px
-          if (distance < 25) return;
-        }
+            // Only create a star after moving 25px
+            if (distance < 25) return;
+          }
 
-        lastX = e.clientX;
-        lastY = e.clientY;
+          lastX = e.clientX;
+          lastY = e.clientY;
 
-        // Create star element
-        const star = document.createElement("span");
-        star.classList.add("cursor-star");
+          // Create star element
+          const star = document.createElement("span");
+          star.classList.add("cursor-star");
 
-        // Random star symbol
-        star.textContent = starSymbols[Math.floor(Math.random() * starSymbols.length)];
+          // Random star symbol
+          star.textContent = starSymbols[Math.floor(Math.random() * starSymbols.length)];
 
-        // Randomize star appearance
-        const size = Math.random() * 25 + 20;
-        const duration = Math.random() * 1.2 + 1.2;
-        const drift = (Math.random() - 0.5) * 50;
-        const rotation = Math.random() * 180;
+          // Alternate colours sequentially
+          star.style.color = starColors[starColorIndex % starColors.length];
+          starColorIndex++;
 
-        // Position at cursor
-        star.style.left = `${e.clientX}px`;
-        star.style.top = `${e.clientY}px`;
+          // Randomize star appearance
+          const size = Math.random() * 25 + 20;
+          const duration = Math.random() * 1.2 + 1.2;
+          const drift = (Math.random() - 0.5) * 50;
+          const rotation = Math.random() * 180;
 
-        // Apply randomized properties
-        star.style.setProperty("--size", `${size}px`);
-        star.style.setProperty("--duration", `${duration}s`);
-        star.style.setProperty("--drift", `${drift}px`);
-        star.style.setProperty("--rotation", `${rotation}deg`);
+          // Position at cursor
+          star.style.left = `${e.clientX}px`;
+          star.style.top = `${e.clientY}px`;
 
-        // Add star to page
-        document.body.appendChild(star);
+          // Apply randomized properties
+          star.style.setProperty("--size", `${size}px`);
+          star.style.setProperty("--duration", `${duration}s`);
+          star.style.setProperty("--drift", `${drift}px`);
+          star.style.setProperty("--rotation", `${rotation}deg`);
 
-        // Remove star after animation
-        star.addEventListener("animationend", () => {
-          star.remove();
+          // Add star to page
+          document.body.appendChild(star);
+
+          // Remove star after animation
+          star.addEventListener("animationend", () => {
+            star.remove();
+          });
         });
-      });
+
+        // Reset cursor position when leaving footer
+        footer.addEventListener("pointerleave", () => {
+          lastX = null;
+          lastY = null;
+        });
+      }
     </script>
     <div class="custom-cursor">
       <span class="cursor-arrow"></span>

@@ -81,7 +81,7 @@
           </ul>
           <h3 class="all-caps project-list-title">Role</h3>
           <ul class="project-info-list">
-            <li class="project-item">Brand Identity /</li>
+            <li class="project-item">Brand Strategy / Print / Visual Identity / Copywriting</li>
           </ul>
           <h3 class="all-caps project-list-title">Tools</h3>
           <ul class="project-info-list">
@@ -92,13 +92,12 @@
           <h3 class="all-caps project-list-title">Overview</h3>
           <ul class="project-info-list">
             <li class="project-item">
-              Music is a global art, but Western audiences mostly listen in English. How might we invite them to get
-              curious about what they could be missing?
+              How might we invite Western audiences to get curious about music outside of language barriers?
             </li>
             <li class="project-item">
               Planeta Pop is an electropop festival that celebrates the world’s sounds. Through a diverse lineup of
               international artists, it invites audiences to discover music beyond their own language and connect
-              through a shared love of the genre. Because you don’t need to understand the lyrics to feel the beat.
+              through a shared love of the genre.
             </li>
           </ul>
         </div>
@@ -112,6 +111,22 @@
             loading="lazy"
             alt="Describe your project"
           />
+        </div>
+        <div class="project-description-container">
+          <div class="project-description col-4"></div>
+
+          <div class="project-description col-4">
+            <h2 class="spacing-minimal project-heading">Transcending language through music</h2>
+          </div>
+          <div class="project-description col-4">
+            <ul class="project-info-list">
+              <li class="project-item">
+                The visual inspiration came from the early 2000s Japanese electropop sound as it really encapsulated the
+                birth of the genre. Planets serve as the brand's visual icon, reflecting cultures from around the world
+                connected through electronic sound.
+              </li>
+            </ul>
+          </div>
         </div>
         <figure class="project-image project-page-grid-item" style="transition-delay: 50ms">
           <img
@@ -398,55 +413,71 @@
 
       const starSymbols = ["✦", "✧", "✴"];
 
+      // Alternating star colours
+      const starColors = ["#D9F6AE", "#93F0DB", "#F7B4E3"];
+
       let lastX = null;
       let lastY = null;
+      let starColorIndex = 0;
 
-      footer.addEventListener("pointermove", (e) => {
-        // Only activate for mouse or pen
-        if (e.pointerType === "touch") return;
+      if (footer) {
+        footer.addEventListener("pointermove", (e) => {
+          // Only activate for mouse or pen
+          if (e.pointerType === "touch") return;
 
-        // Calculate cursor movement distance
-        if (lastX !== null && lastY !== null) {
-          const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+          // Calculate cursor movement distance
+          if (lastX !== null && lastY !== null) {
+            const distance = Math.hypot(e.clientX - lastX, e.clientY - lastY);
 
-          // Only create a star after moving 35px
-          if (distance < 25) return;
-        }
+            // Only create a star after moving 25px
+            if (distance < 25) return;
+          }
 
-        lastX = e.clientX;
-        lastY = e.clientY;
+          lastX = e.clientX;
+          lastY = e.clientY;
 
-        // Create star element
-        const star = document.createElement("span");
-        star.classList.add("cursor-star");
+          // Create star element
+          const star = document.createElement("span");
+          star.classList.add("cursor-star");
 
-        // Random star symbol
-        star.textContent = starSymbols[Math.floor(Math.random() * starSymbols.length)];
+          // Random star symbol
+          star.textContent = starSymbols[Math.floor(Math.random() * starSymbols.length)];
 
-        // Randomize star appearance
-        const size = Math.random() * 25 + 20;
-        const duration = Math.random() * 1.2 + 1.2;
-        const drift = (Math.random() - 0.5) * 50;
-        const rotation = Math.random() * 180;
+          // Alternate colours sequentially
+          star.style.color = starColors[starColorIndex % starColors.length];
+          starColorIndex++;
 
-        // Position at cursor
-        star.style.left = `${e.clientX}px`;
-        star.style.top = `${e.clientY}px`;
+          // Randomize star appearance
+          const size = Math.random() * 25 + 20;
+          const duration = Math.random() * 1.2 + 1.2;
+          const drift = (Math.random() - 0.5) * 50;
+          const rotation = Math.random() * 180;
 
-        // Apply randomized properties
-        star.style.setProperty("--size", `${size}px`);
-        star.style.setProperty("--duration", `${duration}s`);
-        star.style.setProperty("--drift", `${drift}px`);
-        star.style.setProperty("--rotation", `${rotation}deg`);
+          // Position at cursor
+          star.style.left = `${e.clientX}px`;
+          star.style.top = `${e.clientY}px`;
 
-        // Add star to page
-        document.body.appendChild(star);
+          // Apply randomized properties
+          star.style.setProperty("--size", `${size}px`);
+          star.style.setProperty("--duration", `${duration}s`);
+          star.style.setProperty("--drift", `${drift}px`);
+          star.style.setProperty("--rotation", `${rotation}deg`);
 
-        // Remove star after animation
-        star.addEventListener("animationend", () => {
-          star.remove();
+          // Add star to page
+          document.body.appendChild(star);
+
+          // Remove star after animation
+          star.addEventListener("animationend", () => {
+            star.remove();
+          });
         });
-      });
+
+        // Reset cursor position when leaving footer
+        footer.addEventListener("pointerleave", () => {
+          lastX = null;
+          lastY = null;
+        });
+      }
     </script>
     <div class="custom-cursor">
       <span class="cursor-arrow"></span>
