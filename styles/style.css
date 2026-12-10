@@ -38,8 +38,8 @@
 /* DM Mono (clean and modern for body text) */
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap");
 
-/* Onest Font (great for readability and minimal design) */
-@import url("https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap");
+/* Instrument Sans Font (great for readability and minimal design) */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap");
 
 /*
 
@@ -103,8 +103,8 @@
 :root {
   /* Typography */
   --font-family-body: "Manrope", sans-serif;
-  --font-family-heading: "Google Sans", sans-serif;
-  --font-family-project-title: "Google Sans", sans-serif;
+  --font-family-heading: "Instrument Sans", sans-serif;
+  --font-family-project-title: "Instrument Sans", sans-serif;
   --font-family-project-accent: "Manrope", sans-serif;
   /* Core Colours */
   --color-text-primary: #262626;
@@ -902,6 +902,54 @@ a.nav-link-primary-active {
 .hero-icon {
   font-size: 4rem;
 }
+.sparkle-text {
+  color: #222;
+}
+
+.sparkle-text span {
+  position: relative;
+  display: inline-block;
+  white-space: pre;
+  color: transparent; /* hide the real letter at first */
+  transition: color 0.3s;
+}
+
+/* the sparkle sits on top of the hidden letter, so the layout never shifts */
+.sparkle-text span::after {
+  content: attr(data-sparkle);
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  color: gold;
+  animation: twinkle 0.5s ease-in-out infinite alternate;
+}
+
+.sparkle-text span.revealed {
+  color: #222;
+  animation: pop 0.5s ease-out;
+}
+.sparkle-text span.revealed::after {
+  display: none;
+}
+
+@keyframes twinkle {
+  from {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: scale(1.2) rotate(45deg);
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(1.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 
 /*
 
@@ -1439,13 +1487,13 @@ a.nav-link-primary-active {
   align-items: flex;
   gap: 1rem;
   margin-bottom: 0.5rem;
-  font-family: var(--font-family-project-accent);
 }
 
 .peek-heading-note {
   margin-left: auto;
   font-size: 1rem;
   opacity: 0.6;
+  font-family: var(--font-family-project-accent);
 }
 
 .peek-drag-hint {
@@ -2428,9 +2476,7 @@ a.nav-link-primary-active {
 .col-2 {
   width: 100%;
 }
-.col-5 {
-  padding: var(--padding-small);
-}
+
 .row-2 {
   margin-top: 1rem;
 }
@@ -2608,6 +2654,12 @@ a.nav-link-primary-active {
   font-weight: 400;
   font-family: var(--font-family-body);
   margin-bottom: 0.5rem;
+}
+.project-item-tight {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 400;
+  font-family: var(--font-family-body);
 }
 .project-list-title {
   font-size: 0.85;
@@ -2913,7 +2965,7 @@ html.play-modal-open {
 }
 
 .play-modal[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .play-modal-backdrop {
@@ -2929,33 +2981,111 @@ html.play-modal-open {
   width: 100%;
   max-width: 1240px;
   max-height: 100%;
-  overflow-y: auto;
+  overflow: hidden;
   background: var(--color-bg);
   border: 1px solid #1f1d1b;
   border-radius: 0;
   animation: about-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
+/* =========================================
+   PROJECT IMAGE GALLERY
+   ========================================= */
+
 .play-modal-media {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap-small);
   align-content: start;
+  align-items: start;
+  gap: var(--gap-small);
+
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+
   padding: var(--padding-small);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
 }
 
-.play-modal-media img,
+/* Main project media */
+.play-modal-media > .play-media {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  overflow: visible;
+  margin: 0;
+}
+
+/* Gallery images */
+.play-modal-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: top center;
+}
+
+/* Gallery videos */
 .play-modal-media video {
   display: block;
   width: 100%;
   height: auto;
+  max-height: none;
+  object-fit: contain;
 }
+
+/* Additional media wrappers */
+.play-modal-media > * {
+  min-height: 0;
+  max-height: none;
+}
+
+/* Full-width media */
+.play-modal-media > .play-wide {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+/* Vimeo videos */
+.play-modal-media > .play-modal-vimeo,
+.play-modal-media .play-media--vimeo {
+  position: relative;
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.play-modal-vimeo iframe,
+.play-media--vimeo iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* =========================================
+   PROJECT INFORMATION
+   ========================================= */
 
 .play-modal-info {
   display: flex;
   flex-direction: column;
+  flex: 0 0 38%;
+  min-width: 0;
+  min-height: 0;
   gap: var(--gap-small);
+
   padding: var(--padding-small);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .play-modal-top {
@@ -3019,176 +3149,13 @@ html.play-modal-open {
   font-size: 0.85rem;
 }
 
-.play-modal-media > :first-child {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: auto;
-  max-width: 100%;
-}
-
-.play-modal-media > .play-wide {
-  grid-column: 1 / -1;
-  width: 100%;
-}
-
-.play-modal-media > .play-modal-vimeo {
-  grid-column: 1 / -1;
-  position: relative;
-  width: 100%;
-  max-height: none;
-  aspect-ratio: 16 / 9;
-}
-
-.play-media--vimeo {
-  position: relative;
-  aspect-ratio: 16 / 9;
-}
-
-.play-media--vimeo iframe,
-.play-modal-vimeo iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  pointer-events: none;
-}
 .play-description {
   padding-bottom: 1rem;
 }
-/* Desktop modal layout */
-@media (min-width: 992px) {
-  .play-modal {
-    padding: var(--padding-medium);
-  }
-
-  .play-modal-dialog {
-    flex-direction: row;
-    height: min(820px, 100%);
-    overflow: hidden;
-  }
-
-  .play-modal-media {
-    flex: 1 1 62%;
-    min-width: 0;
-    overflow-y: auto;
-    padding: var(--padding-medium);
-  }
-
-  .play-modal-info {
-    flex: 0 0 38%;
-    max-width: 440px;
-    overflow-y: auto;
-    border-top: 0;
-    padding: var(--padding-medium);
-  }
-}
-
-/* Reduced motion accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .play-modal-dialog {
-    animation: none;
-  }
-}
 
 /* =========================================
-   PLAY MODAL: SCROLLING + NAVIGATION
-   ========================================= */
-
-/* Prevent the background page from scrolling */
-html.play-modal-open {
-  overflow: hidden;
-}
-
-/* Make sure hidden modal content stays hidden */
-.play-modal[hidden] {
-  display: none !important;
-}
-
-/* Main modal layout */
-.play-modal-dialog {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1240px;
-  max-height: 100%;
-  overflow: hidden;
-}
-
-/* -----------------------------------------
-   PROJECT IMAGE GALLERY
-   ----------------------------------------- */
-
-.play-modal-media {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
-  gap: var(--gap-small);
-
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-
-  padding: var(--padding-small);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-/* Images and videos */
-.play-modal-media img,
-.play-modal-media video {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* First project image/video spans the full width */
-.play-modal-media > :first-child {
-  grid-column: 1 / -1;
-  width: 100%;
-}
-
-/* Optional full-width media */
-.play-modal-media > .play-wide {
-  grid-column: 1 / -1;
-}
-
-/* Vimeo videos */
-.play-modal-vimeo {
-  position: relative;
-  grid-column: 1 / -1;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-}
-
-.play-modal-vimeo iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* -----------------------------------------
-   PROJECT INFORMATION
-   ----------------------------------------- */
-
-.play-modal-info {
-  display: flex;
-  flex-direction: column;
-  flex: 0 0 38%;
-
-  min-width: 0;
-  min-height: 0;
-
-  padding: var(--padding-medium);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-/* -----------------------------------------
    PREVIOUS / NEXT NAVIGATION
-   ----------------------------------------- */
+   ========================================= */
 
 .play-modal-nav {
   margin-top: auto;
@@ -3228,6 +3195,7 @@ html.play-modal-open {
   opacity: 0.3;
   cursor: not-allowed;
 }
+
 .nav-arrow {
   font-size: 2rem;
   line-height: 1;
@@ -3241,6 +3209,10 @@ html.play-modal-open {
    ========================================= */
 
 @media (min-width: 992px) {
+  .play-modal {
+    padding: var(--padding-medium);
+  }
+
   .play-modal-dialog {
     flex-direction: row;
     height: min(820px, 100%);
@@ -3250,15 +3222,20 @@ html.play-modal-open {
   .play-modal-media {
     flex: 1 1 62%;
     min-width: 0;
-    height: 100%;
+    min-height: 0;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
     padding: var(--padding-medium);
   }
 
   .play-modal-info {
     flex: 0 0 38%;
     max-width: 440px;
-    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
     border-left: 1px solid #808080;
+    padding: var(--padding-medium);
   }
 }
 
@@ -3267,10 +3244,6 @@ html.play-modal-open {
    ========================================= */
 
 @media (max-width: 991px) {
-  .play-modal {
-    padding: var(--padding-tiny);
-  }
-
   .play-modal-dialog {
     flex-direction: column;
     height: 100%;
@@ -3280,6 +3253,7 @@ html.play-modal-open {
 
   .play-modal-media {
     flex: none;
+    height: auto;
     overflow: visible;
   }
 
@@ -3288,6 +3262,40 @@ html.play-modal-open {
     overflow: visible;
     border-top: 1px solid #808080;
   }
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .play-modal-dialog {
+    animation: none;
+  }
+}
+/* =========================================
+   PLAY MODAL IMAGE SIZING
+   ========================================= */
+
+.play-modal-media > .play-media {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  overflow: visible;
+}
+
+.play-modal-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+.play-modal-media > .play-wide {
+  grid-column: 1 / -1;
+  width: 100%;
 }
 
 /*
@@ -3548,7 +3556,6 @@ html.play-modal-open {
     line-height: 1;
     margin-top: 3px;
     padding-top: 10px;
-    font-family: var(--font-family-project-accent);
   }
   .about-title {
     padding-bottom: 1rem;
@@ -3761,14 +3768,12 @@ html.play-modal-open {
     width: 40%;
   }
   .col-4 {
-    width: 35%;
+    width: 31%;
   }
   .col-5 {
-    width: 20%;
+    width: 29%;
   }
-  .col-5 {
-    padding-top: var(--padding-large);
-  }
+
   .col-center {
     justify-self: center;
   }
