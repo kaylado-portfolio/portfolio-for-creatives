@@ -596,37 +596,6 @@
           heroLastY = null;
         });
       }
-      const el = document.querySelector(".sparkle-text");
-      const text = el.textContent;
-      const sparkles = ["✦", "✧", "★", "✺", "·"];
-      const rand = () => sparkles[Math.floor(Math.random() * sparkles.length)];
-
-      el.setAttribute("aria-label", text); // keeps it readable for screen readers
-      el.textContent = "";
-
-      const spans = [...text].map((ch) => {
-        const s = document.createElement("span");
-        s.textContent = ch;
-        s.dataset.sparkle = ch === " " ? "" : rand();
-        s.setAttribute("aria-hidden", "true");
-        el.append(s);
-        return s;
-      });
-
-      // keep the sparkles changing
-      const timer = setInterval(() => {
-        spans.forEach((s) => {
-          if (!s.classList.contains("revealed") && s.textContent.trim()) {
-            s.dataset.sparkle = rand();
-          }
-        });
-      }, 120);
-
-      // reveal letters one at a time
-      spans.forEach((s, i) => {
-        setTimeout(() => s.classList.add("revealed"), 900 + i * 80);
-      });
-      setTimeout(() => clearInterval(timer), 900 + spans.length * 80 + 500);
     </script>
     <div class="custom-cursor">
       <span class="cursor-arrow"></span>

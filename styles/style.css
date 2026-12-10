@@ -902,54 +902,6 @@ a.nav-link-primary-active {
 .hero-icon {
   font-size: 4rem;
 }
-.sparkle-text {
-  color: #222;
-}
-
-.sparkle-text span {
-  position: relative;
-  display: inline-block;
-  white-space: pre;
-  color: transparent; /* hide the real letter at first */
-  transition: color 0.3s;
-}
-
-/* the sparkle sits on top of the hidden letter, so the layout never shifts */
-.sparkle-text span::after {
-  content: attr(data-sparkle);
-  position: absolute;
-  inset: 0;
-  text-align: center;
-  color: gold;
-  animation: twinkle 0.5s ease-in-out infinite alternate;
-}
-
-.sparkle-text span.revealed {
-  color: #222;
-  animation: pop 0.5s ease-out;
-}
-.sparkle-text span.revealed::after {
-  display: none;
-}
-
-@keyframes twinkle {
-  from {
-    transform: scale(0.5) rotate(0deg);
-    opacity: 0.4;
-  }
-  to {
-    transform: scale(1.2) rotate(45deg);
-    opacity: 1;
-  }
-}
-@keyframes pop {
-  0% {
-    transform: scale(1.6);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
 
 /*
 
